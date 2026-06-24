@@ -447,3 +447,41 @@ kbd {
 .hint-text a { color: var(--accent); }
 .warn-text { font-size: 13px; color: var(--warn); margin-top: 10px; line-height: 1.65; }
 .modal-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 26px; }
+
+/* ── 모바일 반응형 ── */
+@media (max-width: 600px) {
+  body { font-size: 16px; }
+  .app { padding: 22px 14px 64px; }
+
+  /* 상단바: 제목을 한 줄로 두고 버튼은 그 아래 오른쪽 */
+  .topbar { flex-wrap: wrap; row-gap: 10px; margin-bottom: 20px; }
+  .topbar h1 { flex: 1 0 100%; font-size: 22px; }
+  .top-actions { margin-left: auto; gap: 6px; }
+  .llm-badge { font-size: 11px; padding: 4px 8px; }
+  .ghost { font-size: 12px; padding: 6px 10px; }
+
+  .view-tabs { margin-bottom: 18px; }
+  .vtab { font-size: 15px; padding: 10px; }
+  .tab { font-size: 13.5px; padding: 11px 4px; }
+  .level-chip { font-size: 13px; padding: 7px 13px; }
+  .level-meta { font-size: 12.5px; gap: 8px; }
+
+  .card { padding: 20px; border-radius: 16px; }
+  .prompt { font-size: 24px; }
+  .prompt-label { font-size: 13px; }
+  .answer { font-size: 16px; min-height: 88px; padding: 14px; }
+  .primary { font-size: 16px; padding: 13px 22px; }
+
+  .verdict { font-size: 16px; flex-wrap: wrap; row-gap: 6px; }
+  .verdict .score { margin-left: 0; }
+  .diff, .model-answer { font-size: 16px; }
+  .feedback, .correction { font-size: 15px; }
+
+  /* 판정 후 정정 + 다음 버튼을 세로로 */
+  .post-actions { flex-direction: column-reverse; align-items: stretch; gap: 12px; }
+  .post-actions .primary { justify-content: center; }
+  .override { justify-content: center; }
+  .self-assess { flex-wrap: wrap; }
+
+  .modal { padding: 24px; border-radius: 18px; }
+}

@@ -219,10 +219,10 @@ export default function App() {
         <>
           <div className="mode-tabs">
             <button className={isKo2En ? 'tab active' : 'tab'} onClick={() => setMode('ko2en')}>
-              🇰🇷 → 🇬🇧 한글 보고 영작
+              🇰🇷 한글 보고 영작
             </button>
             <button className={!isKo2En ? 'tab active' : 'tab'} onClick={() => setMode('en2ko')}>
-              🇬🇧 → 🇰🇷 영어 보고 번역
+              🇬🇧 영어 보고 번역
             </button>
           </div>
 
