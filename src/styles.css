@@ -1,0 +1,449 @@
+/* Apple 스타일 라이트 테마 — 레이어드 카드 + 소프트 섀도우(은은한 입체감) + Action Blue + Pretendard */
+:root {
+  --bg: #f2f2f7;          /* iOS 그룹 배경 (라이트 그레이) */
+  --panel: #ffffff;       /* 카드 */
+  --panel-2: #f2f2f7;     /* 보조 표면 (세그먼트/입력) */
+  --fill: #78788014;      /* iOS 시스템 필 (반투명 그레이) */
+  --border: #e3e3e8;      /* 헤어라인 */
+  --border-strong: #d1d1d6;
+  --text: #1c1c1e;        /* 라벨 */
+  --muted: #6b6b70;       /* secondary 라벨 */
+  --faint: #9a9aa0;       /* tertiary 라벨 */
+  --accent: #0066cc;      /* Action Blue */
+  --accent-deep: #0052a6; /* pressed */
+  --accent-soft: #e8f0fe;
+  --ok: #248a3d;          /* Apple 그린 (텍스트) */
+  --ok-soft: #e7f6ec;
+  --bad: #d70015;         /* Apple 레드 */
+  --bad-soft: #fdeaec;
+  --warn: #b25000;        /* 오렌지 */
+  --sans: 'Pretendard', 'Pretendard Variable', -apple-system, BlinkMacSystemFont,
+    'SF Pro KR', 'Segoe UI', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+  /* 은은한 입체감용 그림자 */
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, .05);
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, .08);
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, .04), 0 10px 30px rgba(0, 0, 0, .07);
+  --shadow-pop: 0 8px 40px rgba(0, 0, 0, .16);
+  --r-sm: 10px;
+  --r-md: 14px;
+  --r-lg: 20px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--sans);
+  font-size: 17px;
+  line-height: 1.5;
+  letter-spacing: -0.01em;
+  -webkit-font-smoothing: antialiased;
+}
+
+.app {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 40px 20px 80px;
+}
+
+/* ── 상단바 ── */
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 28px;
+  padding: 0 4px;
+}
+.topbar h1 {
+  font-size: 30px;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  margin: 0;
+}
+.top-actions { display: flex; align-items: center; gap: 9px; }
+
+.llm-badge {
+  font-size: 13px;
+  font-weight: 600;
+  padding: 5px 11px;
+  border-radius: 999px;
+  color: var(--faint);
+  background: var(--fill);
+}
+.llm-badge.on { color: var(--ok); background: var(--ok-soft); }
+
+.ghost {
+  background: var(--panel);
+  color: var(--accent);
+  border: none;
+  border-radius: 10px;
+  padding: 8px 13px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  box-shadow: var(--shadow-xs);
+  transition: transform .08s ease, box-shadow .12s;
+}
+.ghost:hover { box-shadow: var(--shadow-sm); }
+.ghost:active { transform: scale(.97); }
+
+/* ── 뷰 탭 (연습 / 오답노트) — 세그먼트 컨트롤 ── */
+.view-tabs {
+  display: flex;
+  gap: 4px;
+  background: var(--fill);
+  border-radius: var(--r-md);
+  padding: 4px;
+  margin-bottom: 22px;
+}
+.vtab {
+  flex: 1;
+  padding: 11px;
+  border: none;
+  border-radius: var(--r-sm);
+  background: transparent;
+  color: var(--muted);
+  font-size: 16px;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  transition: all .15s ease;
+}
+.vtab.active {
+  background: var(--panel);
+  color: var(--text);
+  box-shadow: var(--shadow-sm);
+}
+.vtab .count {
+  margin-left: 7px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 1px 8px;
+  border-radius: 999px;
+  vertical-align: middle;
+}
+.mistakes-head { font-size: 15px; color: var(--muted); margin-bottom: 18px; padding: 0 4px; }
+.from-level { color: var(--accent); }
+
+/* ── 모드 탭 (한→영 / 영→한) — iOS 세그먼트 컨트롤 ── */
+.mode-tabs {
+  display: flex;
+  gap: 3px;
+  background: var(--fill);
+  border-radius: var(--r-md);
+  padding: 3px;
+  margin-bottom: 20px;
+}
+.tab {
+  flex: 1;
+  padding: 13px;
+  border: none;
+  border-radius: 11px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 16px;
+  font-weight: 500;
+  font-family: inherit;
+  cursor: pointer;
+  transition: all .15s ease;
+}
+.tab.active {
+  background: var(--panel);
+  color: var(--text);
+  box-shadow: var(--shadow-sm);
+}
+
+/* ── 레벨 칩 ── */
+.levels { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+.level-chip {
+  padding: 9px 17px;
+  border-radius: 999px;
+  border: none;
+  background: var(--panel);
+  color: var(--muted);
+  font-size: 15px;
+  font-weight: 500;
+  font-family: inherit;
+  cursor: pointer;
+  box-shadow: var(--shadow-xs);
+  transition: transform .08s ease, box-shadow .12s;
+}
+.level-chip:hover:not(:disabled) { box-shadow: var(--shadow-sm); }
+.level-chip:active:not(:disabled) { transform: scale(.97); }
+.level-chip.active {
+  background: var(--accent);
+  color: #fff;
+  box-shadow: 0 3px 12px rgba(0, 102, 204, .32);
+}
+.level-chip.locked { opacity: .5; cursor: not-allowed; box-shadow: none; background: var(--fill); }
+
+/* ── 레벨 메타 ── */
+.level-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 14px;
+  color: var(--muted);
+  margin-bottom: 22px;
+  padding: 0 4px;
+}
+.cefr {
+  background: var(--accent-soft);
+  color: var(--accent);
+  padding: 3px 10px;
+  border-radius: 7px;
+  font-weight: 600;
+}
+.level-meta .spacer { flex: 1; }
+.stat { color: var(--text); font-weight: 500; }
+.unlock-hint { color: var(--warn); font-weight: 500; }
+
+/* ── 문제 카드 ── */
+.card {
+  background: var(--panel);
+  border-radius: var(--r-lg);
+  padding: 30px;
+  box-shadow: var(--shadow-card);
+}
+
+.prompt-label { font-size: 14px; color: var(--faint); margin-bottom: 12px; }
+.prompt {
+  font-size: 31px;
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: -0.02em;
+  padding: 4px 0 6px;
+  color: var(--text);
+}
+.hint { font-size: 14px; color: var(--warn); margin-bottom: 6px; }
+
+.answer {
+  width: 100%;
+  min-height: 104px;
+  margin-top: 18px;
+  padding: 16px;
+  border-radius: var(--r-md);
+  border: 1.5px solid transparent;
+  background: var(--panel-2);
+  color: var(--text);
+  font-size: 18px;
+  font-family: inherit;
+  line-height: 1.55;
+  resize: vertical;
+  transition: border-color .12s, background .12s;
+}
+.answer::placeholder { color: var(--faint); }
+.answer:focus {
+  outline: none;
+  background: var(--panel);
+  border-color: var(--accent);
+}
+
+/* ── 버튼 ── */
+.actions { margin-top: 20px; display: flex; gap: 10px; }
+.primary {
+  background: var(--accent);
+  border: none;
+  color: #fff;
+  font-size: 17px;
+  font-weight: 600;
+  font-family: inherit;
+  padding: 14px 26px;
+  border-radius: var(--r-md);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  box-shadow: 0 4px 14px rgba(0, 102, 204, .3);
+  transition: transform .08s ease, background .12s, box-shadow .12s;
+}
+.primary:hover:not(:disabled) { background: var(--accent-deep); }
+.primary:active:not(:disabled) { transform: scale(.98); }
+.primary:disabled { opacity: .4; cursor: not-allowed; box-shadow: none; }
+
+kbd {
+  font-size: 12px;
+  background: rgba(255, 255, 255, .25);
+  border-radius: 5px;
+  padding: 2px 7px;
+  font-family: inherit;
+}
+
+/* ── 결과 ── */
+.result { margin-top: 22px; }
+.verdict {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 18px;
+  font-weight: 700;
+  padding: 6px 0 14px;
+}
+.verdict.ok { color: var(--ok); }
+.verdict.bad { color: var(--bad); }
+.verdict.pending { color: var(--warn); }
+.verdict .score {
+  margin-left: auto;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+  background: var(--fill);
+  padding: 4px 11px;
+  border-radius: 999px;
+}
+.ai-tag {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--accent);
+  background: var(--accent-soft);
+  padding: 3px 9px;
+  border-radius: 7px;
+}
+
+.feedback {
+  background: var(--panel-2);
+  border-radius: var(--r-md);
+  padding: 14px 16px;
+  margin: 10px 0;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--text);
+}
+.correction {
+  background: var(--ok-soft);
+  border-radius: var(--r-md);
+  padding: 13px 16px;
+  margin: 10px 0 4px;
+  font-size: 17px;
+}
+.correction .lbl { font-size: 12px; color: var(--ok); font-weight: 700; margin-right: 8px; }
+
+/* 단어 단위 diff */
+.diff {
+  background: var(--panel-2);
+  border-radius: var(--r-md);
+  padding: 16px;
+  margin: 10px 0 14px;
+  font-size: 18px;
+  line-height: 2;
+}
+.w { padding: 2px 5px; border-radius: 6px; margin-right: 2px; }
+.w.match { color: var(--text); }
+.w.extra { color: var(--bad); text-decoration: line-through; opacity: .7; }
+.w.missing { color: var(--ok); background: var(--ok-soft); }
+
+.answers { margin: 12px 0 4px; }
+.answers-title { font-size: 13px; color: var(--faint); margin-bottom: 7px; }
+.model-answer {
+  background: var(--panel-2);
+  border-radius: var(--r-sm);
+  padding: 12px 15px;
+  margin-bottom: 7px;
+  font-size: 17px;
+}
+
+.self-assess {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 18px;
+  font-size: 15px;
+  color: var(--muted);
+}
+.ok-btn, .bad-btn {
+  border: none;
+  border-radius: 11px;
+  padding: 10px 18px;
+  font-size: 15px;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  box-shadow: var(--shadow-xs);
+  transition: transform .08s ease;
+}
+.ok-btn { color: var(--ok); background: var(--ok-soft); }
+.bad-btn { color: var(--bad); background: var(--bad-soft); }
+.ok-btn:active, .bad-btn:active { transform: scale(.96); }
+
+.post-actions { display: flex; align-items: center; justify-content: space-between; margin-top: 20px; gap: 12px; }
+.override { font-size: 13px; color: var(--muted); display: flex; align-items: center; gap: 6px; }
+.mini {
+  border: none;
+  background: var(--fill);
+  color: var(--muted);
+  border-radius: 8px;
+  padding: 6px 13px;
+  font-size: 13px;
+  font-weight: 500;
+  font-family: inherit;
+  cursor: pointer;
+  transition: transform .08s ease;
+}
+.mini:hover:not(:disabled) { color: var(--text); }
+.mini:active:not(:disabled) { transform: scale(.95); }
+.mini:disabled { opacity: .35; cursor: default; }
+
+.empty { color: var(--muted); text-align: center; padding: 44px; font-size: 18px; }
+
+/* ── 푸터 ── */
+.foot {
+  margin-top: 30px;
+  font-size: 13px;
+  color: var(--faint);
+  text-align: center;
+  line-height: 1.7;
+}
+.foot code {
+  background: var(--panel);
+  padding: 2px 7px;
+  border-radius: 6px;
+  color: var(--muted);
+  box-shadow: var(--shadow-xs);
+}
+
+/* ── 설정 모달 ── */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, .3);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 50;
+}
+.modal {
+  background: var(--panel);
+  border-radius: 22px;
+  padding: 30px;
+  width: 100%;
+  max-width: 470px;
+  box-shadow: var(--shadow-pop);
+}
+.modal h2 { margin: 0 0 20px; font-size: 23px; font-weight: 700; letter-spacing: -0.02em; }
+.toggle { display: flex; align-items: center; gap: 12px; font-size: 16px; cursor: pointer; margin-bottom: 22px; }
+.toggle input { width: 20px; height: 20px; accent-color: var(--accent); }
+.field-label { font-size: 14px; color: var(--muted); margin-bottom: 8px; font-weight: 500; }
+.field input {
+  width: 100%;
+  padding: 13px 14px;
+  border-radius: var(--r-md);
+  border: 1.5px solid var(--border-strong);
+  background: var(--panel-2);
+  color: var(--text);
+  font-size: 16px;
+  font-family: inherit;
+}
+.field input:focus { outline: none; border-color: var(--accent); background: var(--panel); }
+.hint-text { font-size: 13px; color: var(--muted); margin-top: 10px; line-height: 1.65; }
+.hint-text a { color: var(--accent); }
+.warn-text { font-size: 13px; color: var(--warn); margin-top: 10px; line-height: 1.65; }
+.modal-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 26px; }
